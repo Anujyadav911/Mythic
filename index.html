@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#030908" />
+  <title>A Mythic Reveal</title>
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+  <audio id="soundtrack" preload="auto">
+    <source src="Adriano%20Celentano%20-%20Ja%20tebia%20liubliu.mp3" type="audio/mpeg" />
+  </audio>
+  <main class="stage" id="stage">
+    <div class="aura" aria-hidden="true"></div>
+    <div class="ring ring-one" aria-hidden="true"></div>
+    <div class="ring ring-two" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true"></div>
+    <div class="artwork">
+      <canvas class="mosaic" id="mosaic" aria-label="A mythological marble goddess crowned with laurel leaves and flowers"></canvas>
+      <img class="final-portrait" src="assets/goddess-source.png?v=3" alt="The completed marble goddess portrait" />
+    </div>
+    <img class="wire-source" src="assets/goddess-wireframe.png?v=2" alt="" />
+    <section class="caption" aria-live="polite">
+      <span>A MYTHIC REVEAL</span>
+      <h1>DIVINE BEAUTY</h1>
+      <i>CARVED FROM MARBLE &amp; MAGIC</i>
+      <p>For the one who makes my day feel like magic.</p>
+      <button id="replay" type="button">↻ &nbsp; WATCH AGAIN</button>
+    </section>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Play music">♪ &nbsp; PLAY MUSIC</button>
+  </main>
+  <script src="app.js?v=7"></script>
+</body>
+</html>
