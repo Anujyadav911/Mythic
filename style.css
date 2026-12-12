@@ -32,8 +32,8 @@ button:hover, .action-link:hover { background:#0e3a2b; box-shadow:0 0 18px #37ff
 @media (max-width:600px) { .artwork { width:96vw; height:70vh; transform:translateY(-7vh); } .caption { bottom:2vh; } .ring { width:86vw; } .ring-two { width:96vw; } }
 .gift-stage { padding:24px 16px; overflow-y:auto; }
 .gift-card { position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; max-width:560px; width:100%; text-align:center; animation:caption-in 1s ease both; }
-.gift-frame { width:min(76vw,340px); max-height:46vh; aspect-ratio:4/5; border-radius:24px; padding:6px; background:linear-gradient(145deg,#72ffe655,#d6a6ff44); box-shadow:0 0 36px #00ff9d33,0 18px 48px #00000088; margin-bottom:22px; }
-.gift-frame img { width:100%; height:100%; object-fit:cover; border-radius:19px; display:block; }
+.gift-frame { max-width:min(86vw,440px); max-height:48vh; margin-bottom:22px; }
+.gift-frame img { width:auto; height:auto; max-width:100%; max-height:48vh; object-fit:contain; display:block; filter:drop-shadow(0 0 24px #00ff9d33); }
 .gift-copy { letter-spacing:.24em; text-shadow:0 0 18px #00ff9d; }
 .gift-copy span { display:block; font-size:clamp(10px,1.4vw,14px); color:#84ffc7; }
 .gift-copy h1 { margin:8px 0 4px; font-size:clamp(26px,5vw,44px); font-weight:800; }
