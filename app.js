@@ -8,41 +8,47 @@ const stage = document.getElementById('stage');
 const particles = document.querySelector('.particles');
 const soundtrack = document.getElementById('soundtrack');
 const soundToggle = document.getElementById('sound-toggle');
-const MUSIC_START = 126;
-const MUSIC_END = 155;
+const MUSIC_START = 0;
+const MUSIC_END = 29;
 let musicRequested = false;
-let musicStopTimer = 0;
 
 function stopMusicSegment() {
-  clearTimeout(musicStopTimer);
   if (!soundtrack.paused) soundtrack.pause();
   soundtrack.currentTime = MUSIC_START;
+  musicRequested = false;
   soundToggle.textContent = '♪  PLAY MUSIC';
   soundToggle.setAttribute('aria-label', 'Play music');
 }
 
 async function playMusicSegment() {
-  clearTimeout(musicStopTimer);
   musicRequested = true;
   soundtrack.currentTime = MUSIC_START;
   try {
     await soundtrack.play();
     soundToggle.textContent = '♪  STOP MUSIC';
     soundToggle.setAttribute('aria-label', 'Stop music');
-    musicStopTimer = setTimeout(stopMusicSegment, (MUSIC_END - MUSIC_START) * 1000);
-  } catch {
+  } catch (error) {
     musicRequested = false;
+    if (error instanceof DOMException && error.name === 'NotAllowedError') {
+      soundToggle.textContent = '♪  TAP TO PLAY';
+      soundToggle.setAttribute('aria-label', 'Tap to play music; autoplay was blocked by your browser');
+      return;
+    }
+    console.error('Unable to play the soundtrack:', error);
+    soundToggle.textContent = '♪  MUSIC ERROR';
+    soundToggle.setAttribute('aria-label', 'Music could not be played; see the browser console');
   }
 }
 
 soundToggle.addEventListener('click', () => {
   if (musicRequested && !soundtrack.paused) stopMusicSegment();
-  else playMusicSegment();
+  else void playMusicSegment();
 });
 
 soundtrack.addEventListener('timeupdate', () => {
   if (!soundtrack.paused && soundtrack.currentTime >= MUSIC_END) stopMusicSegment();
 });
+soundtrack.addEventListener('ended', stopMusicSegment);
 
 const BUILD_DURATION = 16000;
 const ROW_STAGGER = 14500;
@@ -162,6 +168,7 @@ function startScene() {
   configureMosaic();
   sceneStarted = performance.now();
   assemblyFrame = requestAnimationFrame(drawMosaic);
+  void playMusicSegment();
 }
 
 function restartCaption() {
@@ -189,5 +196,4 @@ window.addEventListener('resize', () => {
 document.getElementById('replay').addEventListener('click', () => {
   restartCaption();
   startScene();
-  playMusicSegment();
 });
