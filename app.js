@@ -11,8 +11,30 @@ const soundToggle = document.getElementById('sound-toggle');
 const MUSIC_START = 0;
 const MUSIC_END = 29;
 let musicRequested = false;
+let unlockListenerActive = false;
+
+function removeUnlockListeners() {
+  if (!unlockListenerActive) return;
+  unlockListenerActive = false;
+  document.removeEventListener('pointerdown', handleFirstGesture);
+  document.removeEventListener('keydown', handleFirstGesture);
+}
+
+function handleFirstGesture(event) {
+  if (event.target instanceof Element && event.target.closest('#sound-toggle, #replay')) return;
+  removeUnlockListeners();
+  void playMusicSegment();
+}
+
+function armUnlockListeners() {
+  if (unlockListenerActive) return;
+  unlockListenerActive = true;
+  document.addEventListener('pointerdown', handleFirstGesture);
+  document.addEventListener('keydown', handleFirstGesture);
+}
 
 function stopMusicSegment() {
+  removeUnlockListeners();
   if (!soundtrack.paused) soundtrack.pause();
   soundtrack.currentTime = MUSIC_START;
   musicRequested = false;
@@ -22,16 +44,20 @@ function stopMusicSegment() {
 
 async function playMusicSegment() {
   musicRequested = true;
-  soundtrack.currentTime = MUSIC_START;
+  if (soundtrack.readyState >= 1) {
+    soundtrack.currentTime = MUSIC_START;
+  }
   try {
     await soundtrack.play();
+    removeUnlockListeners();
     soundToggle.textContent = '♪  STOP MUSIC';
     soundToggle.setAttribute('aria-label', 'Stop music');
   } catch (error) {
     musicRequested = false;
     if (error instanceof DOMException && error.name === 'NotAllowedError') {
-      soundToggle.textContent = '♪  TAP TO PLAY';
-      soundToggle.setAttribute('aria-label', 'Tap to play music; autoplay was blocked by your browser');
+      armUnlockListeners();
+      soundToggle.textContent = '♪  TAP ANYWHERE FOR MUSIC';
+      soundToggle.setAttribute('aria-label', 'Tap anywhere to play music; autoplay was blocked by your browser');
       return;
     }
     console.error('Unable to play the soundtrack:', error);
